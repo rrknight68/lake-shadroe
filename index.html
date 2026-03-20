@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lake Shadroe Resort & Marina — Cape Coral, Florida</title>
+<meta name="description" content="Southwest Florida's premier waterfront resort residences. Marina living, resort amenities, and the Dalal Spa — all on Lake Shadroe in Cape Coral, Florida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Josefin+Sans:wght@100;200;300&family=Cinzel:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1E2E;
+    --navy-mid: #162840;
+    --navy-light: #1E3550;
+    --gold: #C4963A;
+    --gold-light: #D4AA55;
+    --gold-dim: rgba(196,150,58,0.2);
+    --cream: #F2EDE6;
+    --sand: #D8D0C4;
+    --white: #FAFAF8;
+    --text-dim: rgba(242,237,230,0.65);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 48px;
+    background: linear-gradient(to bottom, rgba(13,30,46,0.95), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(13,30,46,0.97); border-bottom: 0.5px solid rgba(196,150,58,0.2); }
+  .nav-logo {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 15px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(242,237,230,0.8); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+    background: var(--gold); color: var(--navy); border: none;
+    padding: 10px 24px; cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: center;
+    padding-bottom: 80px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('images/ls_pool_sunset.png') center/cover no-repeat;
+    filter: brightness(0.45);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,30,46,0.9) 0%, rgba(13,30,46,0.2) 50%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 0 24px; }
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 9px; letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: clamp(42px, 7vw, 88px); letter-spacing: 0.12em;
+    text-transform: uppercase; line-height: 1.05; color: var(--cream);
+    margin-bottom: 24px;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+  .hero-sub {
+    font-style: italic; font-weight: 300; font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.7; color: var(--sand); margin-bottom: 40px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-ornament {
+    display: flex; align-items: center; gap: 16px;
+    justify-content: center; margin-bottom: 40px;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+  .orn-line { width: 60px; height: 0.5px; background: var(--gold); opacity: 0.5; }
+  .orn-diamond { color: var(--gold); font-size: 9px; opacity: 0.8; }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .btn-primary {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    background: var(--gold); color: var(--navy); border: none;
+    padding: 15px 36px; cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-secondary {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    background: transparent; color: var(--cream); text-decoration: none;
+    border: 0.5px solid rgba(242,237,230,0.3);
+    padding: 15px 36px; cursor: pointer; transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-ind {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 2; animation: fadeUp 1s 0.8s ease both;
+  }
+  .scroll-ind span {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 100;
+    font-size: 8px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(242,237,230,0.4);
+  }
+  .scroll-line { width: 0.5px; height: 40px; background: linear-gradient(to bottom, rgba(196,150,58,0.6), transparent); animation: scrollPulse 2s infinite; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy-mid); border-top: 0.5px solid var(--gold-dim);
+    border-bottom: 0.5px solid var(--gold-dim);
+    display: flex; justify-content: center; gap: 0;
+    overflow-x: auto;
+  }
+  .stat-item {
+    padding: 28px 48px; text-align: center;
+    border-right: 0.5px solid var(--gold-dim);
+    flex-shrink: 0;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 32px; letter-spacing: 0.06em; color: var(--gold);
+    display: block; margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 8px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+  .section-tag {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 9px; letter-spacing: 0.38em; text-transform: uppercase;
+    color: rgba(196,150,58,0.8); margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--cream); line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .section-body {
+    font-weight: 300; font-size: 18px; line-height: 1.85;
+    color: var(--text-dim); max-width: 560px;
+  }
+  .ornament {
+    display: flex; align-items: center; gap: 14px; margin: 28px 0;
+  }
+  .ornament .orn-line { width: 48px; }
+
+  /* ── INTRO SPLIT ── */
+  .intro { background: var(--navy); max-width: 1400px; margin: 0 auto; }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .intro-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    filter: brightness(0.85);
+  }
+
+  /* ── AMENITY GRID ── */
+  .amenities-section { background: var(--navy-mid); }
+  .amenities-inner { max-width: 1400px; margin: 0 auto; }
+  .amenities-header { text-align: center; margin-bottom: 64px; }
+  .amenities-header .section-body { margin: 0 auto; }
+  .amenity-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .amenity-card { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
+  .amenity-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.55); transition: filter 0.5s, transform 0.5s;
+  }
+  .amenity-card:hover img { filter: brightness(0.7); transform: scale(1.03); }
+  .amenity-card-content {
+    position: absolute; inset: 0; display: flex;
+    flex-direction: column; justify-content: flex-end; padding: 28px;
+    background: linear-gradient(to top, rgba(13,30,46,0.85) 0%, transparent 60%);
+  }
+  .amenity-tag {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 8px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .amenity-title {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  .amenity-desc {
+    font-style: italic; font-size: 14px; line-height: 1.6;
+    color: rgba(242,237,230,0.7);
+  }
+  .amenity-card.wide { grid-column: span 2; }
+
+  /* ── MARINA ── */
+  .marina-section {
+    background: var(--navy);
+    background-image: url('images/ls_tiki_pavilion.png');
+    background-size: cover; background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+  .marina-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(13,30,46,0.92) 0%, rgba(13,30,46,0.75) 100%);
+  }
+  .marina-inner {
+    position: relative; z-index: 2;
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .marina-features { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .marina-feature {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px; border-left: 1px solid var(--gold-dim);
+    background: rgba(196,150,58,0.04);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .marina-feature:hover { border-color: var(--gold); background: rgba(196,150,58,0.08); }
+  .feature-num {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 22px; color: var(--gold); flex-shrink: 0; line-height: 1;
+  }
+  .feature-text h4 {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cream); margin-bottom: 6px;
+  }
+  .feature-text p { font-size: 15px; line-height: 1.7; color: var(--text-dim); font-weight: 300; }
+
+  /* ── DALAL SPA ── */
+  .spa-section { background: var(--navy-light); }
+  .spa-inner { max-width: 1400px; margin: 0 auto; }
+  .spa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .spa-img-stack { position: relative; }
+  .spa-img-main { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .spa-img-inset {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 55%; aspect-ratio: 4/3; object-fit: cover;
+    border: 4px solid var(--navy-light);
+  }
+  .spa-tiers { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+  .spa-tier {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border: 0.5px solid var(--gold-dim);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .spa-tier:hover { border-color: var(--gold); background: rgba(196,150,58,0.06); }
+  .tier-name {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream);
+  }
+  .tier-price {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 16px; color: var(--gold);
+  }
+  .tier-desc { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--navy-mid); padding: 80px 0; }
+  .gallery-title { text-align: center; margin-bottom: 48px; padding: 0 48px; }
+  .gallery-scroll {
+    display: flex; gap: 3px; overflow-x: auto; padding: 0 48px;
+    scrollbar-width: none;
+  }
+  .gallery-scroll::-webkit-scrollbar { display: none; }
+  .gallery-item { flex-shrink: 0; width: 380px; aspect-ratio: 4/3; overflow: hidden; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  /* ── RESIDENCES ── */
+  .residences-section { background: var(--navy); }
+  .residences-inner { max-width: 1400px; margin: 0 auto; }
+  .residence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .residence-card {
+    background: var(--navy-mid); padding: 36px 28px;
+    border-top: 1px solid var(--gold-dim);
+    transition: border-color 0.3s;
+  }
+  .residence-card:hover { border-color: var(--gold); }
+  .res-type {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 8px; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; display: block;
+  }
+  .res-name {
+    font-family: 'Cinzel', serif; font-weight: 300;
+    font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cream); margin-bottom: 16px;
+  }
+  .res-price {
+    font-family: 'Cinzel', serif; font-weight: 400;
+    font-size: 28px; color: var(--gold-light); margin-bottom: 20px;
+  }
+  .res-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .res-features li {
+    font-size: 14px; color: var(--text-dim); padding-left: 16px;
+    position: relative; font-weight: 300;
+  }
+  .res-features li::before { content: '◆'; position: absolute; left: 0; font-size: 6px; color: var(--gold); top: 6px; }
+
+  /* ── INVEST CTA ── */
+  .invest-section {
+    background: var(--navy-mid);
+    background-image: url('images/ls_aerial.png');
+    background-size: cover; background-position: center top;
+    position: relative; text-align: center;
+  }
+  .invest-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,30,46,0.88);
+  }
+  .invest-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .invest-inner .section-body { margin: 0 auto 40px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F17; padding: 60px 48px 40px;
+    border-top: 0.5px solid var(--gold-dim);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+  .footer-brand .nav-logo { font-size: 18px; display: block; margin-bottom: 16px; }
+  .footer-tagline { font-style: italic; font-size: 16px; color: var(--text-dim); line-height: 1.7; }
+  .footer-col h5 {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; font-size: 14px; color: var(--text-dim);
+    text-decoration: none; margin-bottom: 10px; font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; border-top: 0.5px solid rgba(196,150,58,0.1);
+  }
+  .footer-legal {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 100;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(242,237,230,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .intro-grid, .marina-inner, .spa-grid { grid-template-columns: 1fr; gap: 40px; }
+    .amenity-grid { grid-template-columns: 1fr; }
+    .amenity-card.wide { grid-column: span 1; }
+    .residence-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .stats-bar { justify-content: flex-start; }
+    .stat-item { padding: 20px 28px; }
+    .spa-img-inset { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Lake <span>Shadroe</span></a>
+  <div class="nav-links">
+    <a href="#amenities">Amenities</a>
+    <a href="#marina">Marina</a>
+    <a href="#spa">Dalal Spa</a>
+    <a href="#residences">Residences</a>
+    <a href="#invest">Invest</a>
+  </div>
+  <a href="#invest" class="nav-cta">Reserve Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Cape Coral, Florida · Opening 2027</div>
+    <h1 class="hero-title">Lake Shadroe<br>Resort & Marina</h1>
+    <p class="hero-sub">Southwest Florida's first waterfront resort residences —<br>where marina living meets resort luxury.</p>
+    <div class="hero-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond">◆</div>
+      <div class="orn-line"></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#residences" class="btn-primary">Explore Residences</a>
+      <a href="#invest" class="btn-secondary">Investor Relations</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">48</span>
+    <span class="stat-label">Resort Residences</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">7</span>
+    <span class="stat-label">Waterfront Stories</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">12+</span>
+    <span class="stat-label">Marina Slips</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">10K</span>
+    <span class="stat-label">SF Dalal Spa</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">$48M</span>
+    <span class="stat-label">Total Development</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="about" style="padding: 100px 48px;">
+  <div class="intro-grid" style="max-width:1400px;margin:0 auto;">
+    <div class="reveal">
+      <span class="section-tag">The Vision</span>
+      <h2 class="section-title">A Resort<br>Address in<br>Cape Coral</h2>
+      <div class="ornament"><div class="orn-line"></div><div class="orn-diamond">◆</div><div class="orn-line"></div></div>
+      <p class="section-body">Lake Shadroe Resort & Marina is a fully realized waterfront resort — a destination in its own right — that offers 48 private residences to those who want to live inside it permanently.</p>
+      <p class="section-body" style="margin-top:16px;">Nothing like this exists in Southwest Florida. The nearest comparable resort experience is two hours away. Lake Shadroe brings it to Cape Coral.</p>
+      <a href="#amenities" class="btn-primary" style="display:inline-block;margin-top:36px;">Explore the Property</a>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s;">
+      <img src="images/ls_aerial.png" alt="Lake Shadroe aerial view" class="intro-img">
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities" class="amenities-section">
+  <div class="amenities-inner">
+    <div class="amenities-header reveal">
+      <span class="section-tag">Resort Amenities</span>
+      <h2 class="section-title">Every Day Feels Like<br>a Getaway</h2>
+      <p class="section-body">Seven distinct resort experiences, all within steps of your residence.</p>
+    </div>
+    <div class="amenity-grid">
+      <div class="amenity-card wide reveal">
+        <img src="images/ls_pool_sunset.png" alt="Resort pool at sunset">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Signature Amenity</div>
+          <div class="amenity-title">Resort Pool & Marina Deck</div>
+          <div class="amenity-desc">Sand beach entry, fire bowls, tiki gazebo and hot tub — all looking out over the marina and lake at sunset.</div>
+        </div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.1s;">
+        <img src="images/ls_hot_tub.png" alt="Waterfront hot tub pavilion">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Wellness</div>
+          <div class="amenity-title">Lakeside Spa Pavilion</div>
+          <div class="amenity-desc">Open-air circular spa with hanging gardens, water views, and evening fire across the marina.</div>
+        </div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.2s;">
+        <img src="images/ls_tiki_pavilion.png" alt="Over-water tiki dining">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Dining</div>
+          <div class="amenity-title">Over-Water Tiki Pavilion</div>
+          <div class="amenity-desc">Waterfront dining built over the lake — the most dramatic dining address in Cape Coral.</div>
+        </div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.1s;">
+        <img src="images/ls_lounge.png" alt="Pool lounge terrace">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Social</div>
+          <div class="amenity-title">Resort Lounge Terrace</div>
+          <div class="amenity-desc">Private lounge seating, waterfall feature wall, and the Lake Shadroe social hub connecting pool to restaurant.</div>
+        </div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.2s;">
+        <img src="images/ls_fire_pool.png" alt="Pool with fire bowl at night">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Nightlife</div>
+          <div class="amenity-title">Fire Bowl Pool Deck</div>
+          <div class="amenity-desc">The pool transforms at night. Fire bowls, blue-lit palms, and the marina glowing in the distance.</div>
+        </div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.3s;">
+        <img src="images/ls_kayak.png" alt="Kayak and water sports launch">
+        <div class="amenity-card-content">
+          <div class="amenity-tag">Adventure</div>
+          <div class="amenity-title">Water Sports Launch</div>
+          <div class="amenity-desc">Kayaks, paddleboards, and watercraft available directly from the marina waterfront.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARINA -->
+<section id="marina" class="marina-section">
+  <div class="marina-overlay"></div>
+  <div class="marina-inner" style="max-width:1400px;margin:0 auto;">
+    <div class="reveal">
+      <span class="section-tag">The Marina</span>
+      <h2 class="section-title">Arrive<br>by Boat</h2>
+      <div class="ornament"><div class="orn-line"></div><div class="orn-diamond">◆</div><div class="orn-line"></div></div>
+      <p class="section-body">Lake Shadroe sits at the heart of one of Southwest Florida's most active boating corridors. 150+ boats launch from the adjoining public ramp every weekend. Burnt Store Marina — home to 1,940 residences — is minutes away.</p>
+      <p class="section-body" style="margin-top:16px;">Members arrive by water. Day guests pull up to the dock and walk in. The Lake Shadroe experience begins the moment the water comes into view.</p>
+    </div>
+    <div class="marina-features reveal" style="transition-delay:0.15s;">
+      <div class="marina-feature">
+        <div class="feature-num">12</div>
+        <div class="feature-text">
+          <h4>Private Marina Slips</h4>
+          <p>Resident-priority dock access directly adjacent to the pool deck and resort amenities.</p>
+        </div>
+      </div>
+      <div class="marina-feature">
+        <div class="feature-num">150+</div>
+        <div class="feature-text">
+          <h4>Boats Launched Weekly</h4>
+          <p>From the adjoining public city ramp, generating built-in waterfront traffic and destination awareness.</p>
+        </div>
+      </div>
+      <div class="marina-feature">
+        <div class="feature-num">∞</div>
+        <div class="feature-text">
+          <h4>Gulf Access Waterway</h4>
+          <p>Direct access to the Caloosahatchee River and through to the Gulf of Mexico — no locks, no limits.</p>
+        </div>
+      </div>
+      <div class="marina-feature">
+        <div class="feature-num">◆</div>
+        <div class="feature-text">
+          <h4>Boat Club Program</h4>
+          <p>Managed watercraft rental and charter program for residents and guests — launching with opening day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DALAL SPA -->
+<section id="spa" class="spa-section">
+  <div class="spa-inner">
+    <div class="spa-grid">
+      <div class="spa-img-stack reveal">
+        <img src="images/ls_pool_eve.png" alt="Dalal Spa at Lake Shadroe" class="spa-img-main">
+        <img src="images/ls_lounge.png" alt="Dalal Spa wellness lounge" class="spa-img-inset">
+      </div>
+      <div class="reveal" style="transition-delay:0.2s;">
+        <span class="section-tag">Dalal Spa & Wellness</span>
+        <h2 class="section-title">The Art of<br>Being Spoiled</h2>
+        <div class="ornament"><div class="orn-line"></div><div class="orn-diamond">◆</div><div class="orn-line"></div></div>
+        <p class="section-body">Southwest Florida's first luxury Moroccan hammam and longevity center. 10,000 square feet of ancient ritual meets modern medicine — the only destination of its kind within 120 miles.</p>
+        <p class="section-body" style="margin-top:16px;">Authentic göbek taşı marble slab, kessa scrub, steam ritual, NAD+ longevity protocols, red light therapy, and biomarker assessments — all available exclusively to Lake Shadroe residents and Dalal founding members.</p>
+        <div class="spa-tiers">
+          <div class="spa-tier">
+            <div>
+              <div class="tier-name">Essential · Hammam Access</div>
+              <div class="tier-desc">Unlimited hammam, steam circuit, 1 guest/mo</div>
+            </div>
+            <div class="tier-price">$295<span style="font-size:13px;color:var(--text-dim)">/mo</span></div>
+          </div>
+          <div class="spa-tier">
+            <div>
+              <div class="tier-name">Wellness · Core Membership</div>
+              <div class="tier-desc">Hammam + 2 longevity treatments/mo</div>
+            </div>
+            <div class="tier-price">$495<span style="font-size:13px;color:var(--text-dim)">/mo</span></div>
+          </div>
+          <div class="spa-tier">
+            <div>
+              <div class="tier-name">Longevity · Full Access</div>
+              <div class="tier-desc">All treatments + quarterly biomarker assessment</div>
+            </div>
+            <div class="tier-price">$795<span style="font-size:13px;color:var(--text-dim)">/mo</span></div>
+          </div>
+          <div class="spa-tier" style="border-color:rgba(196,150,58,0.5);background:rgba(196,150,58,0.06);">
+            <div>
+              <div class="tier-name" style="color:var(--gold);">Founding Patron · Pre-Open</div>
+              <div class="tier-desc">Wellness tier · Rate locked for life · Marina priority</div>
+            </div>
+            <div class="tier-price" style="color:var(--gold);">$595<span style="font-size:13px;color:var(--text-dim)">/mo</span></div>
+          </div>
+        </div>
+        <a href="https://dalal-wellness-studio.vercel.app" target="_blank" class="btn-primary" style="display:inline-block;margin-top:28px;">Learn More About Dalal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-section">
+  <div class="gallery-title reveal">
+    <span class="section-tag">The Property</span>
+    <h2 class="section-title" style="font-size:clamp(24px,3vw,38px);">See Lake Shadroe</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item"><img src="images/ls_pool_sunset.png" alt="Pool at sunset"></div>
+    <div class="gallery-item"><img src="images/ls_aerial.png" alt="Aerial view"></div>
+    <div class="gallery-item"><img src="images/ls_tiki_pavilion.png" alt="Tiki pavilion"></div>
+    <div class="gallery-item"><img src="images/ls_hot_tub.png" alt="Hot tub pavilion"></div>
+    <div class="gallery-item"><img src="images/ls_fire_pool.png" alt="Fire bowl pool"></div>
+    <div class="gallery-item"><img src="images/ls_lounge.png" alt="Resort lounge"></div>
+    <div class="gallery-item"><img src="images/ls_pool_day.png" alt="Pool daytime"></div>
+    <div class="gallery-item"><img src="images/ls_kayak.png" alt="Water sports"></div>
+    <div class="gallery-item"><img src="images/ls_commercial.png" alt="Commercial building"></div>
+  </div>
+</div>
+
+<!-- RESIDENCES -->
+<section id="residences" class="residences-section">
+  <div class="residences-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:16px;">
+      <span class="section-tag">The Residences</span>
+      <h2 class="section-title">48 Waterfront Homes</h2>
+      <p class="section-body" style="margin:0 auto;">Every residence at Lake Shadroe is a resort residence — full access to the marina, pool, spa, dining, and waterfront from day one.</p>
+    </div>
+    <div class="residence-grid">
+      <div class="residence-card reveal">
+        <span class="res-type">Junior Residence</span>
+        <div class="res-name">Marina Suite</div>
+        <div class="res-price">From $485K</div>
+        <ul class="res-features">
+          <li>1–2 Bedrooms · 850–1,100 SF</li>
+          <li>Private balcony with water views</li>
+          <li>Full resort amenity access</li>
+          <li>Dalal Spa founding member pricing</li>
+          <li>Marina slip waitlist priority</li>
+        </ul>
+      </div>
+      <div class="residence-card reveal" style="transition-delay:0.15s;border-color:rgba(196,150,58,0.4);">
+        <span class="res-type" style="color:var(--gold-light);">Most Popular</span>
+        <div class="res-name">Waterfront Residence</div>
+        <div class="res-price">From $785K</div>
+        <ul class="res-features">
+          <li>2–3 Bedrooms · 1,400–1,800 SF</li>
+          <li>Corner balcony · Marina & lake views</li>
+          <li>Full resort amenity access</li>
+          <li>Dalal Spa founding member included</li>
+          <li>Assigned marina slip</li>
+        </ul>
+      </div>
+      <div class="residence-card reveal" style="transition-delay:0.3s;">
+        <span class="res-type">Penthouse Collection</span>
+        <div class="res-name">Penthouse Residence</div>
+        <div class="res-price">From $1.4M</div>
+        <ul class="res-features">
+          <li>3–4 Bedrooms · 2,400–3,200 SF</li>
+          <li>Wraparound terrace · Panoramic views</li>
+          <li>Private rooftop access</li>
+          <li>Dalal Longevity membership included</li>
+          <li>Preferred marina slip + valet service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVEST CTA -->
+<section id="invest" class="invest-section">
+  <div class="invest-overlay"></div>
+  <div class="invest-inner">
+    <span class="section-tag">Investor Relations</span>
+    <h2 class="section-title">Join the<br>Development</h2>
+    <div class="ornament" style="justify-content:center;"><div class="orn-line"></div><div class="orn-diamond">◆</div><div class="orn-line"></div></div>
+    <p class="section-body">Lake Shadroe Resort & Marina is a $48.6M mixed-use waterfront development by Vantage Point Investments. Targeting Q4 2027 delivery with accredited investor opportunities available through Reg D 506(b) private placement.</p>
+    <p class="section-body" style="margin-top:16px;">This offering is limited to accredited investors. All financial projections are forward-looking estimates. Investments made solely pursuant to a Private Placement Memorandum.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px;">
+      <a href="/cdn-cgi/l/email-protection#11637e7351676178777d7e637875703f727e7c" class="btn-primary">Request the PPM</a>
+      <a href="/cdn-cgi/l/email-protection#463429240630362f202a29342f22276825292b" class="btn-secondary">Schedule a Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:block;margin-bottom:16px;">Lake <span style="color:var(--gold)">Shadroe</span> Resort & Marina</a>
+      <p class="footer-tagline">Southwest Florida's premier waterfront resort residences. Marina living, resort luxury, and the Dalal Spa — all on Lake Shadroe, Cape Coral.</p>
+    </div>
+    <div class="footer-col">
+      <h5>The Property</h5>
+      <a href="#amenities">Amenities</a>
+      <a href="#marina">Marina</a>
+      <a href="#spa">Dalal Spa</a>
+      <a href="#residences">Residences</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="/cdn-cgi/l/email-protection#cdbfa2af8dbbbda4aba1a2bfa4a9ace3aea2a0"><span class="__cf_email__" data-cfemail="d4a6bbb694a2a4bdb2b8bba6bdb0b5fab7bbb9">[email&#160;protected]</span></a>
+      <a href="https://vpiflorida.com" target="_blank">vpiflorida.com</a>
+      <a href="https://dalal-wellness-studio.vercel.app" target="_blank">Dalal Spa</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2026 Vantage Point Investments · All rights reserved</div>
+    <div class="footer-legal">Cape Coral, Florida · Opening 2027 · Reg D 506(b)</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.sc
